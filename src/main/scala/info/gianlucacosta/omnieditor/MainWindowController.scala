@@ -7,11 +7,9 @@ import javafx.beans.property.SimpleBooleanProperty
 import javafx.fxml.FXML
 import javafx.scene.control.{Button, MenuItem}
 import javafx.stage.Stage
-
 import info.gianlucacosta.helios.concurrency.AtomicStringBuilder
 import info.gianlucacosta.helios.fx.dialogs.Alerts
-import info.gianlucacosta.helios.fx.Includes._
-
+import info.gianlucacosta.helios.fx.stage.FileChooserOps.FileChooserExtensions
 import scalafx.Includes._
 import scalafx.beans.binding.Bindings
 import scalafx.scene.control.Tooltip
