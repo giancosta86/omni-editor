@@ -83,8 +83,8 @@ class MainWindowController {
         val titleBase = appStrategy.title
 
         val fileString =
-          workspace.documentFileOption.get.map(
-            file => " - " + file.getName
+          workspace.documentFileOption.get.map(path =>
+            s" - ${path.getFileName.toString}"
           ).getOrElse(
             ""
           )
@@ -278,7 +278,7 @@ class MainWindowController {
 
     try {
       Files.write(
-        chosenFile.toPath,
+        chosenFile,
         outputArea.getText().getBytes()
       )
     } catch {

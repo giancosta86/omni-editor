@@ -1,11 +1,10 @@
 package info.gianlucacosta.omnieditor
 
-import java.io.File
 import java.net.URL
-
 import info.gianlucacosta.helios.concurrency.AtomicStringBuilder
-
 import scalafx.stage.FileChooser
+
+import java.nio.file.Path
 
 /**
   * Strategy employed to define customized IDE behaviour
@@ -40,7 +39,7 @@ trait AppStrategy {
     * @param selectedFile      The file originally saved by the user
     * @return The actual target file
     */
-  def getSavedSourceFile(sourceFileChooser: FileChooser, selectedFile: File): File
+  def getSavedSourceFile(sourceFileChooser: FileChooser, selectedFile: Path): Path
 
   /**
     * Tells the IDE whether to show the "Settings" menu item

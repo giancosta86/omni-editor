@@ -1,11 +1,8 @@
 package info.gianlucacosta.omnieditor
 
-import java.io.File
-import java.nio.file.Files
+import java.nio.file.{Files, Path}
 import javafx.stage.Stage
-
 import info.gianlucacosta.helios.fx.workspace.Workspace
-
 import scalafx.stage.FileChooser
 
 private class OmniWorkspace(stage: Stage, documentFileChooser: FileChooser, codeEditor: StyledCodeEditor) extends Workspace(stage, documentFileChooser) {
@@ -19,9 +16,9 @@ private class OmniWorkspace(stage: Stage, documentFileChooser: FileChooser, code
   }
 
 
-  override def doOpen(sourceFile: File): Boolean = {
+  override def doOpen(sourceFile: Path): Boolean = {
     val fileContent = new String(
-      Files.readAllBytes(sourceFile.toPath),
+      Files.readAllBytes(sourceFile),
       "utf-8"
     )
 
@@ -34,9 +31,9 @@ private class OmniWorkspace(stage: Stage, documentFileChooser: FileChooser, code
   }
 
 
-  override def doSave(targetFile: File): Boolean = {
+  override def doSave(targetFile: Path): Boolean = {
     Files.write(
-      targetFile.toPath,
+      targetFile,
       codeEditor.getText.getBytes("utf-8")
     )
 
